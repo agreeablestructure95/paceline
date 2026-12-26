@@ -1,8 +1,8 @@
-# Ten Laps Ahead
+# Paceline
 
 Stop any 2026 Formula 1 race at any lap. The model has seen nothing after it, and says how fast each driver will go over the next ten laps if they stay on the same tyres. Then you see what happened.
 
-**[Open it](https://agreeablestructure95.github.io/ten-laps-ahead/)**
+**[Open it](https://agreeablestructure95.github.io/paceline/)**
 
 ![A race stopped at lap 20, with the forecast, what happened and the running order](docs/page.jpg)
 

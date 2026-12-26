@@ -1,1 +1,1 @@
-{"name":"ten-laps-ahead","private":true,"type":"module","scripts":{"test":"node --test tests/page.test.js"}}
+{"name":"paceline","private":true,"type":"module","scripts":{"test":"node --test tests/page.test.js"}}
