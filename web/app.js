@@ -112,9 +112,16 @@ function show() {
 function pick(n) { driver = race.drivers.find((d) => d.n === Number(n)); show(); }
 function stop() { clearInterval(timer); timer = 0; $("play").textContent = "Run the race"; }
 
+/** Each race is fetched once; going back to one is instant. */
+const held = new Map();
+function load(id) {
+  if (!held.has(id)) held.set(id, fetch(`data/${id}.json`).then((r) => (r.ok ? r.json() : null)).then((d) => { if (!d) held.delete(id); return d; }, () => { held.delete(id); return null; }));
+  return held.get(id);
+}
+
 async function open(id, at, code) {
-  stop(); const r = await fetch(`data/${id}.json`); if (!r.ok) return;
-  race = await r.json(); $("race").value = id; $("lap").max = race.laps; lap = Math.max(5, Math.min(race.laps, at || 20));
+  stop(); const next = await load(id); if (!next) return;
+  race = next; $("race").value = id; $("lap").max = race.laps; lap = Math.max(5, Math.min(race.laps, at || 20));
   driver = race.drivers.find((d) => d.code === code) ?? race.drivers.find((d) => d.n === order(race, lap).find((n) => race.drivers.find((x) => x.n === n).f[lap])) ?? race.drivers[0];
   show();
 }
@@ -137,14 +144,16 @@ function scores() {
 }
 
 async function start() {
+  const first = Number(location.hash.slice(1).split("/")[0]) || 11436;
+  void load(first); // alongside the list of races, not after it
   index = await (await fetch("data/index.json")).json();
   $("race").append(...index.races.map((r, i) => new Option(`${i + 1} ${r.name}`, r.id)));
-  $("race").onchange = (e) => open(e.target.value, 20);
+  $("race").onchange = (e) => open(Number(e.target.value), 20);
   $("lap").oninput = (e) => { stop(); lap = Number(e.target.value); show(); };
   $("play").onclick = () => { if (timer) return stop(); if (lap >= race.laps) lap = 5; $("play").textContent = "Stop"; timer = setInterval(() => { if (lap >= race.laps) return stop(); lap++; show(); }, 700); };
   $("chart").onpointermove = hover; $("chart").onpointerdown = hover; $("chart").onpointerleave = () => ($("tip").hidden = true);
   addEventListener("resize", () => race && draw());
-  const go = () => { const [id, at, code] = location.hash.slice(1).split("/"); const ok = index.races.some((r) => String(r.id) === id); return open(ok ? id : 11436, ok ? Number(at) : 20, code); };
+  const go = () => { const [id, at, code] = location.hash.slice(1).split("/"); const ok = index.races.some((r) => String(r.id) === id); return open(ok ? Number(id) : 11436, ok ? Number(at) : 20, code); };
   addEventListener("hashchange", () => { go(); scrollTo({ top: 0 }); });
   scores(); await go();
 }
