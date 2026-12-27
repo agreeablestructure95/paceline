@@ -54,3 +54,5 @@ python -m http.server -d web
 Code: MIT. The data in `web/data` comes from OpenF1 and stays under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), so it can't be used commercially. The B612 typeface is under the SIL Open Font License.
 
 Not associated with Formula 1, the FIA or any team. F1 and FORMULA ONE are trademarks of Formula One Licensing B.V.
+
+Built by [Siddharth T. Selvan](https://agreeablestructure95.github.io/), with Claude as a coding assistant.
