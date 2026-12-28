@@ -14,15 +14,15 @@ h1 { font-size: 30px; line-height: 1.2; color: var(--yellow); }
 header p { flex: 1 1 420px; max-width: 74ch; }
 
 .controls { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; border-block: 1px solid var(--rule); padding: 10px 0; position: sticky; top: 0; background: #000; z-index: 2; }
-select { background: #000; color: #fff; border: 1px solid var(--dim); padding: 0 8px; height: 40px; font-size: 16px; margin-left: 8px; }
+select { background: #000; color: #fff; border: 1px solid var(--dim); padding: 0 8px; height: 44px; font-size: 16px; margin-left: 8px; }
 .lap { flex: 1 1 260px; display: flex; align-items: center; gap: 16px; }
 .lap label { white-space: nowrap; } #lapno { display: inline-block; min-width: 5ch; font-weight: 700; color: var(--yellow); }
-input[type=range] { flex: 1; min-width: 0; height: 40px; appearance: none; background: none; cursor: pointer; }
+input[type=range] { flex: 1; min-width: 0; height: 44px; appearance: none; background: none; cursor: pointer; }
 input[type=range]::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(90deg, #fff var(--at, 0%), var(--rule) var(--at, 0%)); }
 input[type=range]::-moz-range-track { height: 4px; background: var(--rule); } input[type=range]::-moz-range-progress { height: 4px; background: #fff; }
 input[type=range]::-webkit-slider-thumb { appearance: none; width: 10px; height: 28px; margin-top: -12px; background: var(--yellow); }
 input[type=range]::-moz-range-thumb { width: 10px; height: 28px; border: 0; border-radius: 0; background: var(--yellow); }
-button { font: 700 15px B612, sans-serif; color: #000; background: var(--yellow); border: 0; height: 40px; min-width: 128px; padding: 0 16px; cursor: pointer; }
+button { font: 700 15px B612, sans-serif; color: #000; background: var(--yellow); border: 0; height: 44px; min-width: 128px; white-space: nowrap; padding: 0 16px; cursor: pointer; }
 
 .wall { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 32px; padding-top: 16px; }
 h2 { font-size: 21px; line-height: 1.3; }
@@ -44,7 +44,7 @@ h2 { font-size: 21px; line-height: 1.3; }
 .tower td:first-child { width: 34px; color: var(--yellow); }
 .tower tr[aria-current] td { background: #fff; color: #000; } .tower tr:hover:not([aria-current]) td { background: #1d1f21; }
 .tower tbody tr { cursor: pointer; }
-.tower td button { all: unset; cursor: pointer; padding: 0 4px 0 9px; margin-left: 14px; border-left: 5px solid var(--team); line-height: 21px; } .tower td button:focus-visible { outline: 2px solid var(--yellow); }
+.tower td button { all: unset; cursor: pointer; padding: 0 4px 0 9px; margin-left: 14px; border-left: 5px solid var(--team); line-height: 27px; } .tower td button:focus-visible { outline: 2px solid var(--yellow); }
 .t-S { color: var(--red); } .t-M { color: var(--yellow); } .t-I { color: var(--green); } .t-W { color: #4aa3ff; } tr[aria-current] :is(.t-S, .t-M, .t-I, .t-W, .up, .down, .none) { color: #000; }
 .up { color: var(--yellow); } .down { color: var(--green); } .none { color: var(--dim); }
 /* room for 21 cars, held until they arrive so nothing below jumps */
@@ -61,7 +61,7 @@ footer { border-top: 1px solid var(--rule); padding: 18px 0 32px; font-size: 14p
 @media (max-width: 1080px) { .wall, .proof { grid-template-columns: minmax(0, 1fr); } #say { min-height: 4.8em; } }
 @media (max-width: 620px) {
   .controls { gap: 8px 12px; } .race { flex: 1; } .race select { width: calc(100% - 52px); } #play { order: 2; min-width: 0; } .lap { order: 3; flex-basis: 100%; }
-  #say { min-height: 9.3em; } .tower table:has(#rows:empty) { margin-bottom: 714px; } #chart { height: 300px; } .tower td { height: 34px; } .key { gap: 4px 18px; }
+  #say { min-height: 9.3em; } .tower table:has(#rows:empty) { margin-bottom: 924px; } #chart { height: 300px; } .tower td { height: 44px; } .tower td button { line-height: 44px; min-width: 36px; } .key { gap: 4px 18px; }
 }
 
 /* opened from the portfolio, the page grows out of its screenshot */
@@ -71,3 +71,5 @@ footer { border-top: 1px solid var(--rule); padding: 18px 0 32px; font-size: 14p
   ::view-transition-group(project) { animation-duration: .42s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
   ::view-transition-old(project), ::view-transition-new(project) { height: 100%; object-fit: cover; object-position: top; }
 }
+h1,h2,h3,h4{text-wrap:balance}p,li,dd,figcaption,blockquote{text-wrap:pretty}html{hanging-punctuation:first allow-end last}
+.proof td a, .proof th a { display: inline-block; padding: 4px 0; } @media (pointer: coarse) { .proof td a, .proof th a { padding: 12px 0; min-width: 44px; } }
